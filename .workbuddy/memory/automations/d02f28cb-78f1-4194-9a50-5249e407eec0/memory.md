@@ -1,3 +1,4 @@
 # 自动化执行记录：Obsidian 笔记库备份推送 GitHub
 
 - 2026-12-19 21:56：检测到 1 个新文件（捕捞结果/2026-12/2026-12-18-软件测试20K魔鬼计划.md），已 commit 4618661（vault backup: 2026-12-19 21:56）。push 失败：本机代理 127.0.0.1:7890 未监听（netstat 无 7890 端口，curl 经代理连接失败），重试一次仍失败。本地 main 领先 origin/main 1 个提交（origin/main 停在 dc17eea，2026-12-18 22:22），待下次代理可用时补推。
+- 2026-12-19 22:39：代理 127.0.0.1:7890 已恢复（curl 200），补推成功。期间已有 74283fe(21:59) 提交；本次新提交 d85d1f7（vault backup: 2026-12-19 22:39，含 18e99e1e 自动化记忆文件），push origin main 成功（dc17eea..d85d1f7），本地与远端同步（ahead 0 / behind 0）。远端提示仓库已迁移到 https://github.com/qinguan003-collab/found.git（旧地址仍可用并自动重定向）。
