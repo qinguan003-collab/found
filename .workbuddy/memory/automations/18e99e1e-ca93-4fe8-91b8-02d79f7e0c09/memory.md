@@ -6,3 +6,9 @@
 - push 失败：两次均报 `Failed to connect to github.com:443 over proxy 127.0.0.1`（exit 128）。检查发现 127.0.0.1:7890 无进程监听（netstat 无结果，curl 经代理 HTTP 000）。
 - 本地状态：main 领先 origin/main 2 个提交（74283fe、4618661），待代理恢复后下次运行会补推。
 - 备注：.workbuddy/ 未被 .gitignore 忽略，按指令未修改 .gitignore，因此自动化记忆文件也被一并提交入库。
+
+## 2026-12-19 22:39（用户说「重启」后重跑）
+- 代理已恢复：127.0.0.1:7890 由 PID 24752 监听，curl 经代理访问 github.com 返回 200。
+- 发现另一并行定时任务已在 22:39 提交并推送 d85d1f7；本任务补提交剩余改动（另一任务记忆文件）为 fc4986d。
+- push 成功：d85d1f7..fc4986d main -> main，本地与 origin/main 已对齐，无欠推提交。
+- 远端提示仓库已更名为 qinguan003-collab/found.git（旧地址 -.git 自动重定向，push 正常）。后续可考虑执行 git remote set-url origin 换新地址（需用户确认）。
