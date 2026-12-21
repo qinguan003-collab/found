@@ -17,3 +17,10 @@
 - 检测到 5 项改动（2 个已修改：12-20 日志与另一自动化记忆；3 个新增 12-20 采集/报告笔记），add -A 后提交 98c56c0 `vault backup: 2026-12-21 08:27`。
 - push 失败（exit 128）：代理 127.0.0.1:7890 无监听（netstat 无结果 / curl 经代理 HTTP 000），直连 github.com 也失败（21069ms 超时）。未重试成功。
 - 本地状态：main 领先 origin/main 1 个提交（98c56c0），下次代理恢复后补推。
+
+## 2026-12-21 09:42（用户授权自行启停 VPN 后补推）
+- 用户授权：需要代理时自行启动 `D:\daily\ikuuu_vpn\iKuuuVPN.exe`，用完关闭（已写入用户级 MEMORY.md）。
+- 启动后 iKuuuVPNCore 监听 127.0.0.1:7890，curl 经代理访问 github.com 返回 200。
+- 提交 2491b2b `vault backup: 2026-12-21 09:42`（含 12-20-report-pm、12-21-morning 等），push 成功：f39e87c..2491b2b main -> main，本地与 origin/main 已对齐。
+- 用后已结束 iKuuuVPN / iKuuuVPNCore 进程，7890 端口确认释放。
+- 远端仍提示仓库已迁至 qinguan003-collab/found.git（旧地址重定向可用）。
