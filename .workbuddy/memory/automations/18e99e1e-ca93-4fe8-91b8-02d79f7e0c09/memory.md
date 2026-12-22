@@ -24,3 +24,8 @@
 - 提交 2491b2b `vault backup: 2026-12-21 09:42`（含 12-20-report-pm、12-21-morning 等），push 成功：f39e87c..2491b2b main -> main，本地与 origin/main 已对齐。
 - 用后已结束 iKuuuVPN / iKuuuVPNCore 进程，7890 端口确认释放。
 - 远端仍提示仓库已迁至 qinguan003-collab/found.git（旧地址重定向可用）。
+
+## 2026-12-21 21:30
+- 检测到改动：新增 2026-12/ 下 Anthropic 提示词工程互动教程相关 4 个文件 + 捕捞结果/2026-12/2026-12-21-report-pm.md，共 5 项。
+- 提交 667e405 `vault backup: 2026-12-21 21:30`；push 一次成功（6dd8409..667e405），代理可用无需启动 VPN。
+- 本地与 origin/main 已对齐（0/0），远端仍提示仓库已迁至 found.git。
