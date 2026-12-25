@@ -41,3 +41,8 @@
 - 首次 push 失败：GCM 刷新 token 超时（dial tcp 57.155.223.240:443），但代理监听正常（PID 4108），curl 经代理 200。
 - 带 HTTP(S)_PROXY 环境变量重试成功：de1d73d..7e5c3c3 main -> main（另有一并行任务 13:00 提交 de1d73d 已在远端）。
 - 已 fetch 核对：origin/main 与本地 0/0，工作区干净。远端仍提示仓库更名为 found.git。
+
+## 2026-12-25 09:00
+- 检测到 4 项改动：1 个已修改（另一自动化 d02f28cb 记忆文件）+ 3 个新增（12-25 evening、report-am、report-pm）。
+- 提交 58588b9 `vault backup: 2026-12-25 09:00`；push 一次成功（7e5c3c3..58588b9，一并补推了并行任务 08:47 的提交 0d10e55），代理可用无需启动 VPN。
+- fetch 核对：本地与 origin/main 0/0 对齐，工作区干净。远端仍提示仓库已迁至 found.git。
