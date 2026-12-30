@@ -73,3 +73,11 @@
 - 检测到 4 项改动：1 个已修改（另一自动化 d02f28cb 记忆）+ 3 个新增（2026-12/2026-12-28-游戏测试面试复盘.md、捕捞结果/2026-12/2026-12-28-evening.md、2026-12-28-report-pm.md）。
 - 提交 64b394f `vault backup: 2026-12-28 21:30`；push 一次成功（748aaa0..64b394f），代理可用无需启动 VPN。
 - fetch 核对：main 与 origin/main 0/0 对齐，工作区干净。远端仍提示已迁至 found.git。
+
+## 2026-12-30 08:28
+- 检测到 8 项改动：1 个已修改（另一自动化 d02f28cb 记忆）+ 7 个新增（2026-12/2026-12-29-iOS-Obsidian-Git自动拉取配置步骤.md、根目录面试宝典 4 个文件、捕捞结果 12-29 evening/report-pm）。
+- 提交 c0aefbc `vault backup: 2026-12-30 08:28`。
+- 首次 push 失败：代理 127.0.0.1:7890 无监听；按授权启动 iKuuuVPN 后 7890 仍未监听，但直连 curl github.com 返回 200（VPN TUN 模式）。
+- 用 `git -c http.proxy= -c https.proxy= push origin main` 绕过失效代理重试成功：38e1335..c0aefbc main -> main（并行任务 38e1335 一并推送）。
+- 状态核对：main 与 origin/main 0/0 对齐（fetch 因死代理失败，以 push 结果和 rev-list 为准）。远端仍提示已迁至 found.git。
+- 收尾：已关闭 iKuuuVPN 界面进程；iKuuuVPNCore/HelperService 为系统服务，无管理员权限未停掉。
