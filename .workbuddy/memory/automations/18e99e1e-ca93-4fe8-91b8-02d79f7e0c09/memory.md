@@ -81,3 +81,10 @@
 - 用 `git -c http.proxy= -c https.proxy= push origin main` 绕过失效代理重试成功：38e1335..c0aefbc main -> main（并行任务 38e1335 一并推送）。
 - 状态核对：main 与 origin/main 0/0 对齐（fetch 因死代理失败，以 push 结果和 rev-list 为准）。远端仍提示已迁至 found.git。
 - 收尾：已关闭 iKuuuVPN 界面进程；iKuuuVPNCore/HelperService 为系统服务，无管理员权限未停掉。
+
+## 2026-12-30 21:30
+- 检测到 3 项改动：1 个已修改（另一自动化 d02f28cb 记忆）+ 2 个新增（捕捞结果 12-30 evening、report-pm）。
+- 提交 77ac125 `vault backup: 2026-12-30 21:30`。
+- push 两次均失败（exit 128）：代理 127.0.0.1:7890 无监听，直连 github.com 也超时（curl 000）；经授权启动 iKuuuVPN 后 7890 仍未监听、直连仍未通，用后已关闭界面进程（Core 为系统服务未停掉）。
+- 本地状态：main 领先 origin/main 3 个提交（77ac125、2bcd63a、2f6af3c），工作区干净，待网络恢复后补推。
+- 用户补充规则（2026-12-31）：「下次这种问题自行开 VPN 解决」——push 遇网络失败时必须自行启动 D:\daily\ikuuu_vpn\iKuuuVPN.exe 并设法连上（若未自动连接，用界面点「连接」），连通后完成 push，用完关闭所启动的界面进程，不要只报失败。
