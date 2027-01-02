@@ -11,7 +11,7 @@ tags:
 ---
 
 
-> 原文：[[如何使用llms(执行官教学)]] · 中译本
+> 说明：本文为中文译本，译自 Andrej Karpathy 的 "How I use LLMs"。
 
 ![](https://www.youtube.com/watch?v=EWvNQjAaOHw)
 

@@ -61,9 +61,9 @@
       "selectedModels": [
         {
           "value": "opus",
-          "label": "dashscope-aliyuncs/deepseek-v4.1-flash[1m]",
+          "label": "dashscope-aliyuncs/deepseek-v4.1-flash-1214[1m]",
           "description": "Custom Opus model (1M context)",
-          "resolvedModel": "dashscope-aliyuncs/deepseek-v4.1-flash[1m]",
+          "resolvedModel": "dashscope-aliyuncs/deepseek-v4.1-flash-1214[1m]",
           "reasoningMetadataResolved": true,
           "supportedEffortLevels": [
             "low",
@@ -89,8 +89,8 @@
         },
         {
           "value": "auto/deepseek-v4.1-flash[1m]",
-          "label": "DeepSeek V4.1 Flash · routing group",
-          "description": "via magpie",
+          "label": "auto/deepseek-v4.1-flash[1m]",
+          "description": "Custom model",
           "resolvedModel": "auto/deepseek-v4.1-flash[1m]",
           "reasoningMetadataResolved": true,
           "supportedEffortLevels": [
