@@ -40,15 +40,68 @@
       "enabled": true,
       "outputStyle": null,
       "promptSuggestions": false,
-      "discoveredOutputStyles": [],
+      "discoveredOutputStyles": [
+        "default",
+        "Proactive",
+        "Concise",
+        "Explanatory",
+        "Learning"
+      ],
       "cliPathsByHost": {},
       "loadUserSettings": true,
       "enableChrome": false,
-      "visibleModels": [],
+      "visibleModels": [
+        "opus",
+        "group/smart-split[1m]",
+        "auto/deepseek-v4.1-flash[1m]"
+      ],
       "modelAliases": {},
       "environmentVariables": "",
       "environmentHash": "",
-      "selectedModels": []
+      "selectedModels": [
+        {
+          "value": "opus",
+          "label": "dashscope-aliyuncs/deepseek-v4.1-flash[1m]",
+          "description": "Custom Opus model (1M context)",
+          "resolvedModel": "dashscope-aliyuncs/deepseek-v4.1-flash[1m]",
+          "reasoningMetadataResolved": true,
+          "supportedEffortLevels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        {
+          "value": "group/smart-split[1m]",
+          "label": "难题给强模型，简单的给便宜模型 · routing group",
+          "description": "via magpie",
+          "resolvedModel": "group/smart-split[1m]",
+          "reasoningMetadataResolved": true,
+          "supportedEffortLevels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        {
+          "value": "auto/deepseek-v4.1-flash[1m]",
+          "label": "DeepSeek V4.1 Flash · routing group",
+          "description": "via magpie",
+          "resolvedModel": "auto/deepseek-v4.1-flash[1m]",
+          "reasoningMetadataResolved": true,
+          "supportedEffortLevels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ]
     },
     "codex": {
       "enabled": false,
@@ -118,7 +171,10 @@
     }
   },
   "settingsProvider": "claude",
-  "lastSelectedChatModel": null,
+  "lastSelectedChatModel": {
+    "providerId": "claude",
+    "model": "claude-code/auto/deepseek-v4.1-flash[1m]"
+  },
   "inlineEditModel": null,
   "savedProviderModel": {},
   "savedProviderEffort": {},

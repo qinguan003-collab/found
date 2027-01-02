@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" width="1100" height="650" role="img" aria-label="图 1：合成语料实验的训练与评估流水线（中文重绘）">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b5b5b"/>
+    </marker>
+    <marker id="arwo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8c8c8c"/>
+    </marker>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Source Han Sans SC', 'Segoe UI', sans-serif; fill: #1f2328; }
+      .greent { fill: #2e7d32; font-weight: 700; }
+      .oranget { fill: #d9730d; font-weight: 700; }
+      .bluet { fill: #1f5fc4; font-weight: 700; }
+      .b   { font-weight: 700; }
+      .sm  { font-size: 11px; }
+      .xs  { font-size: 10px; fill: #444; }
+      .ln  { stroke: #5b5b5b; stroke-width: 1.8; fill: none; }
+      .dash{ stroke: #8c8c8c; stroke-width: 1.6; fill: none; stroke-dasharray: 7 5; }
+      .gbox{ fill: #eaf6ea; stroke: #2e7d32; stroke-width: 2; }
+      .obox{ fill: #fff4e6; stroke: #d9730d; stroke-width: 2; }
+      .bbox{ fill: #e3eeff; stroke: #2f6fd6; stroke-width: 1.8; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="650" fill="#ffffff"/>
+
+  <!-- ============ ① 数据生成（离线） ============ -->
+  <text x="36" y="34" class="greent" font-size="16">① 数据生成（离线）</text>
+
+  <text x="80" y="68" class="sm" text-anchor="middle" fill="#333">种子场景 +</text>
+  <text x="80" y="84" class="sm" text-anchor="middle" fill="#333">复杂化情节</text>
+  <line x1="122" y1="72" x2="172" y2="66" class="ln" marker-end="url(#arw)"/>
+
+  <!-- 生成器 + 被测智能体 -->
+  <rect x="178" y="42" width="160" height="88" rx="12" class="gbox"/>
+  <text x="258" y="72" text-anchor="middle" class="b" font-size="15">生成器</text>
+  <text x="258" y="92" text-anchor="middle" class="b" font-size="15">+</text>
+  <text x="258" y="114" text-anchor="middle" class="b" font-size="15">被测智能体</text>
+
+  <line x1="338" y1="86" x2="410" y2="86" class="ln" marker-end="url(#arw)"/>
+
+  <!-- 语料库（叠放的纸张） -->
+  <rect x="440" y="62" width="126" height="58" rx="3" fill="#f4fbf4" stroke="#2e7d32" stroke-width="1.6"/>
+  <rect x="434" y="68" width="126" height="58" rx="3" fill="#f4fbf4" stroke="#2e7d32" stroke-width="1.6"/>
+  <rect x="426" y="75" width="126" height="60" rx="3" fill="#eaf6ea" stroke="#2e7d32" stroke-width="1.8"/>
+  <text x="489" y="100" text-anchor="middle" class="b" font-size="14">语料库</text>
+  <text x="489" y="117" text-anchor="middle" class="xs">（注入了缺口的对话）</text>
+
+  <line x1="552" y1="92" x2="592" y2="88" class="ln" marker-end="url(#arw)"/>
+
+  <!-- 数据划分 六边形 -->
+  <polygon points="602,60 750,60 782,88 750,116 602,116 570,88" class="gbox"/>
+  <text x="676" y="94" text-anchor="middle" class="b" font-size="15">数据划分</text>
+
+  <!-- splits -> TRAIN / VAL / TEST -->
+  <line x1="640" y1="116" x2="270" y2="176" class="ln" marker-end="url(#arw)"/>
+  <line x1="668" y1="116" x2="690" y2="176" class="ln" marker-end="url(#arw)"/>
+  <line x1="722" y1="110" x2="930" y2="176" class="ln" marker-end="url(#arw)"/>
+
+  <!-- TRAIN / VAL / TEST -->
+  <rect x="150" y="178" width="190" height="36" rx="6" class="gbox"/>
+  <text x="245" y="201" text-anchor="middle" class="b" font-size="14">训练（TRAIN）</text>
+
+  <rect x="610" y="178" width="160" height="36" rx="6" class="gbox"/>
+  <text x="690" y="201" text-anchor="middle" class="b" font-size="14">验证（VAL）</text>
+
+  <rect x="868" y="179" width="170" height="36" rx="6" class="gbox"/>
+  <text x="953" y="202" text-anchor="middle" class="b" font-size="14">测试（TEST·留出）</text>
+
+  <!-- TRAIN -> 定义器 -->
+  <line x1="320" y1="214" x2="320" y2="286" class="ln" marker-end="url(#arw)"/>
+  <!-- VAL -> 评估容器 -->
+  <line x1="700" y1="214" x2="745" y2="288" class="ln" marker-end="url(#arw)"/>
+
+  <!-- ============ ② 定义学习闭环 ============ -->
+  <text x="36" y="242" class="oranget" font-size="15">② 定义学习闭环</text>
+  <text x="36" y="261" class="oranget" font-size="15">逐轮进行（每次精炼 = 一次优化步）</text>
+
+  <!-- 定义器记忆 圆柱 -->
+  <ellipse cx="84" cy="392" rx="62" ry="13" fill="#ffe3c2" stroke="#d9730d" stroke-width="2"/>
+  <rect x="22" y="306" width="124" height="86" fill="#fff1e0" stroke="none"/>
+  <line x1="22" y1="306" x2="22" y2="392" stroke="#d9730d" stroke-width="2"/>
+  <line x1="146" y1="306" x2="146" y2="392" stroke="#d9730d" stroke-width="2"/>
+  <ellipse cx="84" cy="306" rx="62" ry="13" fill="#fff1e0" stroke="#d9730d" stroke-width="2"/>
+  <text x="84" y="338" text-anchor="middle" class="b" font-size="13.5">定义器记忆</text>
+  <text x="84" y="355" text-anchor="middle" class="xs">理据 · 被拒假设</text>
+  <text x="84" y="369" text-anchor="middle" class="xs">来源</text>
+
+  <line x1="146" y1="342" x2="176" y2="342" class="ln" marker-end="url(#arw)"/>
+
+  <!-- 定义器 -->
+  <rect x="180" y="290" width="180" height="92" rx="10" class="obox"/>
+  <text x="270" y="324" text-anchor="middle" class="b" font-size="14.5">定义器 = 优化器</text>
+  <text x="270" y="346" text-anchor="middle" font-size="12">洞察提取器 → 精炼器</text>
+
+  <line x1="360" y1="336" x2="396" y2="336" class="ln" marker-end="url(#arw)"/>
+
+  <!-- 定义 θ -->
+  <rect x="400" y="290" width="152" height="92" rx="10" class="obox"/>
+  <text x="476" y="326" text-anchor="middle" class="b" font-size="15">定义 θ</text>
+  <text x="476" y="350" text-anchor="middle" font-size="12">维度 + 判定规则 + 锚点</text>
+
+  <line x1="552" y1="336" x2="596" y2="336" class="ln" marker-end="url(#arw)"/>
+
+  <!-- 蓝色评估容器 -->
+  <rect x="600" y="288" width="466" height="186" rx="18" fill="#f3f8ff" stroke="#2f6fd6" stroke-width="2"/>
+  <text x="618" y="310" class="bluet" font-size="13">在验证集（VAL）上评估 θ（每个候选）</text>
+
+  <!-- 检测器 -->
+  <rect x="616" y="322" width="150" height="64" rx="9" class="bbox"/>
+  <text x="691" y="349" text-anchor="middle" class="b" font-size="14.5">检测器</text>
+  <text x="691" y="367" text-anchor="middle" class="xs">逐轮运行</text>
+
+  <line x1="766" y1="354" x2="830" y2="354" class="ln" marker-end="url(#arw)"/>
+
+  <!-- 评审模型 -->
+  <rect x="834" y="322" width="146" height="64" rx="9" class="bbox"/>
+  <text x="907" y="349" text-anchor="middle" class="b" font-size="14.5">评审模型</text>
+  <text x="907" y="367" text-anchor="middle" class="xs">召回率 + 精确率</text>
+
+  <!-- 检测器 <-> 缺口记忆 虚线 -->
+  <line x1="691" y1="386" x2="691" y2="398" class="dash"/>
+
+  <!-- 缺口记忆 圆柱 -->
+  <ellipse cx="691" cy="462" rx="72" ry="12" fill="#dbeafe" stroke="#2f6fd6" stroke-width="1.8"/>
+  <rect x="619" y="398" width="144" height="64" fill="#e8f1ff" stroke="none"/>
+  <line x1="619" y1="398" x2="619" y2="462" stroke="#2f6fd6" stroke-width="1.8"/>
+  <line x1="763" y1="398" x2="763" y2="462" stroke="#2f6fd6" stroke-width="1.8"/>
+  <ellipse cx="691" cy="398" rx="72" ry="12" fill="#e8f1ff" stroke="#2f6fd6" stroke-width="1.8"/>
+  <text x="691" y="423" text-anchor="middle" class="b" font-size="13">缺口记忆</text>
+  <text x="691" y="438" text-anchor="middle" font-size="9.5" fill="#333">缺口列表 · 重复证据</text>
+  <text x="691" y="450" text-anchor="middle" font-size="9.5" fill="#333">严重度 · 聊天状态</text>
+
+  <!-- 评估容器 -> 评估门控 -->
+  <line x1="660" y1="474" x2="660" y2="498" class="ln" marker-end="url(#arw)"/>
+
+  <!-- 评审模型 -> 评估门控 -->
+  <path d="M 907 386 L 907 520 Q 907 538 889 538 L 774 538" class="ln" marker-end="url(#arw)"/>
+
+  <!-- 评估门控 六边形 -->
+  <polygon points="512,536 544,500 736,500 768,536 736,572 544,572" fill="#fff4e6" stroke="#d9730d" stroke-width="2"/>
+  <text x="640" y="531" text-anchor="middle" class="b" font-size="13.5">评估门控（Eval Gate）</text>
+  <text x="640" y="549" text-anchor="middle" font-size="11.5">在 VAL 上是否无退步？</text>
+
+  <!-- 门控 -> 定义器记忆（虚线：写回理据） -->
+  <path d="M 512 536 C 380 560 110 500 84 396" class="dash" marker-end="url(#arwo)"/>
+  <text x="150" y="576" font-size="10.5" fill="#8c8c8c" paint-order="stroke" stroke="#ffffff" stroke-width="4">采纳与否，均写回理据</text>
+
+  <!-- 门控 -> 定义器（虚线：接受则进入下一轮） -->
+  <path d="M 560 500 L 300 384" class="dash" marker-end="url(#arwo)"/>
+  <text x="326" y="452" font-size="11" fill="#8c8c8c" paint-order="stroke" stroke="#ffffff" stroke-width="4">若接受 → 下一轮</text>
+
+  <!-- 门控 -> 留出测试评估 -->
+  <line x1="702" y1="581" x2="826" y2="581" class="ln" marker-end="url(#arw)"/>
+  <text x="766" y="599" text-anchor="middle" font-size="10.5" fill="#333">最终 θ*</text>
+
+  <!-- 留出测试评估 -->
+  <rect x="832" y="553" width="252" height="56" rx="10" class="gbox"/>
+  <text x="958" y="576" text-anchor="middle" class="b" font-size="14">留出 TEST 评估</text>
+  <text x="958" y="595" text-anchor="middle" font-size="11">检测器（逐轮）+ 评审模型</text>
+
+  <!-- TEST（留出）-> 留出测试评估 -->
+  <path d="M 1010 215 C 1086 272 1088 468 1058 548" class="ln" fill="none" marker-end="url(#arw)"/>
+
+  <!-- 图例 -->
+  <rect x="36" y="612" width="15" height="15" rx="2" fill="#e3eeff" stroke="#2f6fd6" stroke-width="1.6"/>
+  <text x="58" y="625" font-size="11.5">逐轮：检测器</text>
+
+  <rect x="168" y="612" width="15" height="15" rx="2" fill="#fff4e6" stroke="#d9730d" stroke-width="1.6"/>
+  <text x="190" y="625" font-size="11.5">逐轮：定义器 · 门控 · 记忆</text>
+
+  <rect x="392" y="612" width="15" height="15" rx="2" fill="#eaf6ea" stroke="#2e7d32" stroke-width="1.6"/>
+  <text x="414" y="625" font-size="11.5">数据 / 划分</text>
+</svg>
